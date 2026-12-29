@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-x0SGwU2N5qboqr8wFz/eMkTapqB0Urk7Fd2Xylwd8Dc='; style-src 'self' 'unsafe-inline'; img-src 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Isopod Adventure</title>
     <style>
@@ -34,9 +36,10 @@
 <h1>Isopod Adventure</h1>
 <div id="game-output"></div>
 <input type="text" id="user-input" placeholder="Enter your command">
-<button onclick="processCommand()">Submit</button>
+<button id="submit-command">Submit</button>
 
 <script>
+    document.getElementById("submit-command").addEventListener("click", processCommand);
     const gameState = {
         currentLocation: 'beach',
         inventory: [],
